@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 from datetime import datetime, timedelta
 from traceback import format_exception
 
-from aiohttp import ClientResponseError, ServerConnectionError
+from aiohttp import ClientResponseError, ClientConnectionError, ServerConnectionError
 from discord import Interaction, HTTPException, app_commands
 from discord.ext import commands
 from discord.utils import format_dt
@@ -91,6 +91,7 @@ class Exceptions(commands.Cog):
             commands.CommandNotFound,
             commands.UserInputError,
             commands.CheckFailure,
+            ClientConnectionError,
             ClientResponseError,
             commands.CommandOnCooldown,
             commands.DisabledCommand,
